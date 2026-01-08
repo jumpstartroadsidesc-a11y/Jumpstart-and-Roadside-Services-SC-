@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Business</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f4f4;
+  color: #333;
+}
+header {
+  background: #1e90ff;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+section {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+h2 {
+  color: #1e90ff;
+}
+button {
+  padding: 10px 15px;
+  border: none;
+  background: #1e90ff;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.lang {
+  text-align: right;
+}
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+a {
+  color: #1e90ff;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1 id="businessName">My Business</h1>
+  <p id="tagline">Professional Services You Can Trust</p>
+</header>
+
+<div class="container">
+
+  <div class="lang">
+    <button onclick="setLang('es')">Español</button>
+    <button onclick="setLang('en')">English</button>
+  </div>
+
+  <section>
+    <h2 id="aboutTitle">About Us</h2>
+    <p id="aboutText">
+      We offer professional and reliable services focused on quality and customer satisfaction.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="servicesTitle">Our Services</h2>
+    <ul id="servicesList">
+      <li>Service One</li>
+      <li>Service Two</li>
+      <li>Service Three</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="contactTitle">Contact</h2>
+    <p><strong>Phone / WhatsApp:</strong> <a href="tel:+1234567890">+1 234 567 890</a></p>
+    <p><strong>Email:</strong> <a href="mailto:info@mybusiness.com">info@mybusiness.com</a></p>
+  </section>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 My Business. All rights reserved.</p>
+</footer>
+
+<script>
+const content = {
+  es: {
+    businessName: "Mi Negocio",
+    tagline: "Servicios profesionales en los que puedes confiar",
+    aboutTitle: "Sobre Nosotros",
+    aboutText: "Ofrecemos servicios profesionales y confiables, enfocados en la calidad y la satisfacción del cliente.",
+    servicesTitle: "Nuestros Servicios",
+    services: ["Servicio Uno", "Servicio Dos", "Servicio Tres"],
+    contactTitle: "Contacto"
+  },
+  en: {
+    businessName: "My Business",
+    tagline: "Professional Services You Can Trust",
+    aboutTitle: "About Us",
+    aboutText: "We offer professional and reliable services focused on quality and customer satisfaction.",
+    servicesTitle: "Our Services",
+    services: ["Service One", "Service Two", "Service Three"],
+    contactTitle: "Contact"
+  }
+};
+
+function setLang(lang) {
+  document.getElementById("businessName").innerText = content[lang].businessName;
+  document.getElementById("tagline").innerText = content[lang].tagline;
+  document.getElementById("aboutTitle").innerText = content[lang].aboutTitle;
+  document.getElementById("aboutText").innerText = content[lang].aboutText;
+  document.getElementById("servicesTitle").innerText = content[lang].servicesTitle;
+  document.getElementById("contactTitle").innerText = content[lang].contactTitle;
+
+  const list = document.getElementById("servicesList");
+  list.innerHTML = "";
+  content[lang].services.forEach(service => {
+    const li = document.createElement("li");
+    li.innerText = service;
+    list.appendChild(li);
+  });
+}
+</script>
+
+</body>
+</html>
